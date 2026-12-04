@@ -5,25 +5,29 @@
 
 const myLibrary = [];
 
-// A constructor is a plain function that is called with "new".
-// "new" creates an empty object, points "this" at it, and returns it.
-function Book(title, author, pages, read) {
-  if (!new.target) {
-    throw Error("Book is a constructor. Call it with the 'new' keyword.");
+// A class is a cleaner way to write a constructor and its prototype methods
+// in one block. Underneath it is still the same thing: typeof Book is
+// "function", and toggleRead still lives on Book.prototype.
+class Book {
+  // The constructor method runs when "new Book(...)" is called.
+  constructor(title, author, pages, read) {
+    this.id = crypto.randomUUID(); // unique and stable, even if books are removed or reordered
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.read = read;
   }
 
-  this.id = crypto.randomUUID(); // unique and stable, even if books are removed or reordered
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.read = read;
-}
+  // Methods written here go on Book.prototype, so every book shares one copy.
+  toggleRead() {
+    this.read = !this.read;
+  }
 
-// Methods go on the prototype, not inside the constructor. Every book then
-// shares this one function instead of each carrying its own copy.
-Book.prototype.toggleRead = function () {
-  this.read = !this.read;
-};
+  // A getter looks like a property from outside: book.statusText, no brackets.
+  get statusText() {
+    return this.read ? "Read" : "Not read yet";
+  }
+}
 
 function addBookToLibrary(title, author, pages, read) {
   const book = new Book(title, author, pages, read);
@@ -56,7 +60,7 @@ function createBookCard(book) {
 
   const status = document.createElement("p");
   status.classList.add("status");
-  status.textContent = book.read ? "Read" : "Not read yet";
+  status.textContent = book.statusText;
 
   const removeButton = document.createElement("button");
   removeButton.type = "button";
