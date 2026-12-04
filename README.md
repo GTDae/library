@@ -6,11 +6,11 @@ The Library project from [The Odin Project](https://www.theodinproject.com/lesso
 
 ## How it is put together
 
-- **The data is one array, `myLibrary`.** Every book in it is made by the `Book` constructor and has a unique id from `crypto.randomUUID()`.
+- **The data is one array, `myLibrary`.** Every book in it is made with `new Book(...)` and has a unique id from `crypto.randomUUID()`.
 - **The page is only a picture of the array.** `displayLibrary()` clears the list and rebuilds every card from the data. Buttons never edit a card. They change the array and call `displayLibrary()` again, so the page cannot drift out of step with the data.
 - **Cards know which book they are** through a `data-id` attribute holding the book's id.
 - **One click listener** on the list handles every Remove and Mark as read button, including on books added later (event delegation).
-- **`toggleRead` is on `Book.prototype`,** so all books share one copy of the function.
+- **`Book` is a class** with a `toggleRead` method and a `statusText` getter. Both live on `Book.prototype`, so all books share one copy. It started as a constructor function with a separate prototype method (commits B and F) and was rewritten as a class on a `classes` branch for the Classes lesson (commit I), then merged.
 - **The form sits in a `<dialog>`** opened with `showModal()`. Submitting calls `event.preventDefault()`, because a form's default is to send its data to a server and reload the page.
 - **Book titles are written with `textContent`,** so a title containing HTML shows as text and is never run.
 
