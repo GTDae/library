@@ -1,3 +1,23 @@
 # library
 
-The Odin Project, JavaScript course: Project Library.
+The Library project from [The Odin Project](https://www.theodinproject.com/lessons/node-path-javascript-library), JavaScript course. A small page that keeps a list of books: add one through a form, remove one, mark one as read.
+
+**Live:** https://gtdae.github.io/library/
+
+## How it is put together
+
+- **The data is one array, `myLibrary`.** Every book in it is made by the `Book` constructor and has a unique id from `crypto.randomUUID()`.
+- **The page is only a picture of the array.** `displayLibrary()` clears the list and rebuilds every card from the data. Buttons never edit a card. They change the array and call `displayLibrary()` again, so the page cannot drift out of step with the data.
+- **Cards know which book they are** through a `data-id` attribute holding the book's id.
+- **One click listener** on the list handles every Remove and Mark as read button, including on books added later (event delegation).
+- **`toggleRead` is on `Book.prototype`,** so all books share one copy of the function.
+- **The form sits in a `<dialog>`** opened with `showModal()`. Submitting calls `event.preventDefault()`, because a form's default is to send its data to a server and reload the page.
+- **Book titles are written with `textContent`,** so a title containing HTML shows as text and is never run.
+
+Nothing is saved. Reload the page and it goes back to the five starting books. The project brief says storage is not needed.
+
+The starting books are South African: Fiela se Kind, Jock of the Bushveld, Cry, the Beloved Country, Long Walk to Freedom and Born a Crime. Their page counts are sample data and differ by edition.
+
+## Checked
+
+15 jsdom checks driving the real page: adding through the form, removing the right book, toggling one book without touching the others, unique ids, and `Book` refusing to run without `new`. Layout checked by headless Chrome screenshot.
