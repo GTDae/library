@@ -34,6 +34,7 @@ const libraryElement = document.querySelector("#library");
 function createBookCard(book) {
   const card = document.createElement("article");
   card.classList.add("book");
+  card.dataset.id = book.id; // ties this card to its book object
 
   const title = document.createElement("h2");
   title.textContent = book.title;
@@ -50,13 +51,46 @@ function createBookCard(book) {
   status.classList.add("status");
   status.textContent = book.read ? "Read" : "Not read yet";
 
-  card.append(title, author, pages, status);
+  const removeButton = document.createElement("button");
+  removeButton.type = "button";
+  removeButton.dataset.action = "remove";
+  removeButton.textContent = "Remove";
+
+  const buttons = document.createElement("div");
+  buttons.classList.add("book-buttons");
+  buttons.append(removeButton);
+
+  card.append(title, author, pages, status, buttons);
   return card;
 }
 
 function displayLibrary() {
   libraryElement.replaceChildren(...myLibrary.map(createBookCard));
 }
+
+// ---------- Buttons on the cards ----------
+
+function removeBookFromLibrary(id) {
+  const index = myLibrary.findIndex((book) => book.id === id);
+  if (index !== -1) {
+    myLibrary.splice(index, 1);
+  }
+}
+
+// One listener on the container handles every card, including cards that
+// do not exist yet. The click bubbles up from the button to here.
+libraryElement.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+
+  const id = button.closest(".book").dataset.id;
+
+  if (button.dataset.action === "remove") {
+    removeBookFromLibrary(id);
+  }
+
+  displayLibrary();
+});
 
 // ---------- New book form ----------
 
