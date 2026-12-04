@@ -19,6 +19,12 @@ function Book(title, author, pages, read) {
   this.read = read;
 }
 
+// Methods go on the prototype, not inside the constructor. Every book then
+// shares this one function instead of each carrying its own copy.
+Book.prototype.toggleRead = function () {
+  this.read = !this.read;
+};
+
 function addBookToLibrary(title, author, pages, read) {
   const book = new Book(title, author, pages, read);
   myLibrary.push(book);
@@ -34,6 +40,7 @@ const libraryElement = document.querySelector("#library");
 function createBookCard(book) {
   const card = document.createElement("article");
   card.classList.add("book");
+  card.classList.toggle("is-read", book.read);
   card.dataset.id = book.id; // ties this card to its book object
 
   const title = document.createElement("h2");
@@ -56,9 +63,14 @@ function createBookCard(book) {
   removeButton.dataset.action = "remove";
   removeButton.textContent = "Remove";
 
+  const toggleButton = document.createElement("button");
+  toggleButton.type = "button";
+  toggleButton.dataset.action = "toggle";
+  toggleButton.textContent = book.read ? "Mark as unread" : "Mark as read";
+
   const buttons = document.createElement("div");
   buttons.classList.add("book-buttons");
-  buttons.append(removeButton);
+  buttons.append(toggleButton, removeButton);
 
   card.append(title, author, pages, status, buttons);
   return card;
@@ -87,6 +99,10 @@ libraryElement.addEventListener("click", (event) => {
 
   if (button.dataset.action === "remove") {
     removeBookFromLibrary(id);
+  }
+
+  if (button.dataset.action === "toggle") {
+    myLibrary.find((book) => book.id === id).toggleRead();
   }
 
   displayLibrary();
