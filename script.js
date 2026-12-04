@@ -58,6 +58,37 @@ function displayLibrary() {
   libraryElement.replaceChildren(...myLibrary.map(createBookCard));
 }
 
+// ---------- New book form ----------
+
+const dialog = document.querySelector("#book-dialog");
+const form = document.querySelector("#book-form");
+
+document.querySelector("#new-book").addEventListener("click", () => {
+  form.reset();
+  dialog.showModal(); // modal: the rest of the page is blocked and Escape closes it
+});
+
+document.querySelector("#cancel").addEventListener("click", () => {
+  dialog.close();
+});
+
+form.addEventListener("submit", (event) => {
+  // A form's default action is to send its data to a server and reload the page.
+  // There is no server here, so stop that and handle the data ourselves.
+  event.preventDefault();
+
+  const data = new FormData(form);
+  addBookToLibrary(
+    data.get("title").trim(),
+    data.get("author").trim(),
+    Number(data.get("pages")),
+    data.has("read"), // an unticked checkbox is simply left out of the form data
+  );
+
+  displayLibrary();
+  dialog.close();
+});
+
 // ---------- Starting books ----------
 
 addBookToLibrary("Fiela se Kind", "Dalene Matthee", 350, true);
