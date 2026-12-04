@@ -1,1 +1,114 @@
-/* Styles come in a later step. */
+/* GTHD colours. No Flare Amber. */
+:root {
+  --ink: #060a0c;
+  --panel: #0d1517;
+  --line: #1d2b2f;
+  --text: #d7e3e0;
+  --muted: #8aa39d;
+  --green: #3dff8f;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+body {
+  min-height: 100vh;
+  padding: 2rem clamp(1rem, 4vw, 3rem) 4rem;
+  background: var(--ink);
+  color: var(--text);
+  font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+button, input { font: inherit; color: inherit; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 70rem;
+  margin: 0 auto 2rem;
+}
+
+h1 { color: var(--green); }
+
+button {
+  padding: 0.45rem 1rem;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover { border-color: var(--green); color: var(--green); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+#new-book, button[type="submit"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+#new-book:hover, button[type="submit"]:hover { color: var(--ink); filter: brightness(1.15); }
+
+/* As many cards per row as fit at 15rem or wider. */
+.library {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.25rem;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+.library:empty::before {
+  content: "No books yet. Add one.";
+  color: var(--muted);
+}
+
+/* Card rows: title, author, pages, status, then buttons pinned to the bottom. */
+.book {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  gap: 0.25rem;
+  padding: 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--line);
+  border-radius: 4px;
+}
+
+.book.is-read { border-left-color: var(--green); }
+.book h2 { font-size: 1.15rem; overflow-wrap: anywhere; }
+.author, .pages { color: var(--muted); font-size: 0.9rem; }
+.status { margin-top: 0.5rem; font-size: 0.85rem; font-weight: 700; }
+.is-read .status { color: var(--green); }
+.book-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; font-size: 0.85rem; }
+
+dialog {
+  width: min(24rem, calc(100vw - 2rem));
+  margin: auto;
+  padding: 1.5rem;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--green);
+  border-radius: 6px;
+}
+
+/* The dimmed layer the browser puts behind a modal dialog. */
+dialog::backdrop { background: rgb(0 0 0 / 0.7); }
+
+dialog h2 { margin-bottom: 1rem; color: var(--green); }
+.field { display: flex; flex-direction: column; gap: 0.2rem; margin-bottom: 0.9rem; }
+
+.field input {
+  padding: 0.45rem 0.6rem;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.field input:user-invalid { border-color: #ff6b6b; }
+.check { display: flex; gap: 0.5rem; align-items: center; }
+.check input { accent-color: var(--green); }
+.dialog-buttons { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem; }
