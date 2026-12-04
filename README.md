@@ -2,6 +2,8 @@
 
 The Library project from [The Odin Project](https://www.theodinproject.com/lessons/node-path-javascript-library), JavaScript course. A small page that keeps a list of books: add one through a form, remove one, mark one as read.
 
+![The library page with its book cards](docs/screenshot.jpg)
+
 **Live:** https://gtdae.github.io/library/
 
 ## How it is put together
