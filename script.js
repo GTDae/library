@@ -117,8 +117,45 @@ libraryElement.addEventListener("click", (event) => {
 const dialog = document.querySelector("#book-dialog");
 const form = document.querySelector("#book-form");
 
+// The form has novalidate, so the browser shows no messages of its own.
+// Each function returns the message to show, or "" when the field is fine.
+const validators = {
+  title: (input) => (input.value.trim() === "" ? "The book's title must be filled!" : ""),
+  author: (input) => (input.value.trim() === "" ? "The author name must be filled!" : ""),
+  pages(input) {
+    if (input.value.trim() === "") return "The number of pages must be filled!";
+    // The browser already compares the number with the min, max and step
+    // attributes and reports the result on input.validity.
+    if (input.validity.badInput) return "Pages must be a number.";
+    if (input.validity.stepMismatch) return "Pages must be a whole number.";
+    if (input.validity.rangeUnderflow) return "A book needs at least 1 page.";
+    if (input.validity.rangeOverflow) return "That is too many pages. The limit is 10000.";
+    return "";
+  },
+};
+
+// Runs one field's validator and shows the result. Returns true when valid.
+function showField(name) {
+  const input = form.elements[name];
+  input.setCustomValidity(""); // clear our last message, so validity shows the browser's own findings
+  const message = validators[name](input);
+  input.setCustomValidity(message); // marks the field invalid for the browser and for CSS
+  input.setAttribute("aria-invalid", String(message !== ""));
+  document.querySelector(`#${name}-error`).textContent = message;
+  return message === "";
+}
+
+function clearErrors() {
+  for (const name of Object.keys(validators)) {
+    form.elements[name].setCustomValidity("");
+    form.elements[name].removeAttribute("aria-invalid");
+    document.querySelector(`#${name}-error`).textContent = "";
+  }
+}
+
 document.querySelector("#new-book").addEventListener("click", () => {
   form.reset();
+  clearErrors();
   dialog.showModal(); // modal: the rest of the page is blocked and Escape closes it
 });
 
@@ -126,10 +163,23 @@ document.querySelector("#cancel").addEventListener("click", () => {
   dialog.close();
 });
 
+// Once a field is showing an error, re-check it on every keystroke
+// so the message goes away the moment the mistake is fixed.
+form.addEventListener("input", (event) => {
+  const { name } = event.target;
+  if (name in validators && event.target.hasAttribute("aria-invalid")) showField(name);
+});
+
 form.addEventListener("submit", (event) => {
   // A form's default action is to send its data to a server and reload the page.
   // There is no server here, so stop that and handle the data ourselves.
   event.preventDefault();
+
+  const invalid = Object.keys(validators).filter((name) => !showField(name));
+  if (invalid.length > 0) {
+    form.elements[invalid[0]].focus();
+    return; // the dialog stays open and no book is added
+  }
 
   const data = new FormData(form);
   addBookToLibrary(

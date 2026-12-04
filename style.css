@@ -99,7 +99,7 @@ dialog {
 dialog::backdrop { background: rgb(0 0 0 / 0.7); }
 
 dialog h2 { margin-bottom: 1rem; color: var(--green); }
-.field { display: flex; flex-direction: column; gap: 0.2rem; margin-bottom: 0.9rem; }
+.field { display: flex; flex-direction: column; gap: 0.2rem; margin-bottom: 0.3rem; }
 
 .field input {
   padding: 0.45rem 0.6rem;
@@ -108,7 +108,8 @@ dialog h2 { margin-bottom: 1rem; color: var(--green); }
   border-radius: 4px;
 }
 
-.field input:user-invalid { border-color: #ff6b6b; }
+.field input:user-invalid, .field input[aria-invalid="true"] { border-color: #ff6b6b; }
+.error { min-height: 1.4em; color: #ff6b6b; font-size: 0.8rem; }
 .check { display: flex; gap: 0.5rem; align-items: center; }
 .check input { accent-color: var(--green); }
 .dialog-buttons { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem; }
