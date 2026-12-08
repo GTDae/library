@@ -17,9 +17,11 @@ The Library project from [The Odin Project](https://www.theodinproject.com/lesso
 - **The form is validated in JavaScript.** It has `novalidate`, and each field has a function that returns its own message, such as "The author name must be filled!". A title of only spaces counts as empty. Added on a `form-validation` branch for the Form Validation with JavaScript lesson (commit K).
 - **Book titles are written with `textContent`,** so a title containing HTML shows as text and is never run.
 
-Nothing is saved. Reload the page and it goes back to the five starting books. The project brief says storage is not needed.
+Nothing is saved. Reload the page and it goes back to the twelve starting books. The project brief says storage is not needed.
 
-The starting books are South African: Fiela se Kind, Jock of the Bushveld, Cry, the Beloved Country, Long Walk to Freedom and Born a Crime. Their page counts are sample data and differ by edition.
+The first five starting books are South African: Fiela se Kind, Jock of the Bushveld, Cry, the Beloved Country, Long Walk to Freedom and Born a Crime. Their page counts are sample data and differ by edition.
+
+The other seven are two fantasy series I have read in full: the five published books of A Song of Ice and Fire by George R. R. Martin, and the two published novels of The Kingkiller Chronicle by Patrick Rothfuss. Those page counts are the hardcover first editions as listed on Wikipedia.
 
 ## Checked
 

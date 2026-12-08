@@ -201,4 +201,15 @@ addBookToLibrary("Cry, the Beloved Country", "Alan Paton", 256, false);
 addBookToLibrary("Long Walk to Freedom", "Nelson Mandela", 630, false);
 addBookToLibrary("Born a Crime", "Trevor Noah", 304, true);
 
+// A Song of Ice and Fire. Page counts are the US first edition hardcovers.
+addBookToLibrary("A Game of Thrones", "George R. R. Martin", 694, true);
+addBookToLibrary("A Clash of Kings", "George R. R. Martin", 768, true);
+addBookToLibrary("A Storm of Swords", "George R. R. Martin", 973, true);
+addBookToLibrary("A Feast for Crows", "George R. R. Martin", 753, true);
+addBookToLibrary("A Dance with Dragons", "George R. R. Martin", 1056, true);
+
+// The Kingkiller Chronicle. Hardcover page counts.
+addBookToLibrary("The Name of the Wind", "Patrick Rothfuss", 662, true);
+addBookToLibrary("The Wise Man's Fear", "Patrick Rothfuss", 994, true);
+
 displayLibrary();
